@@ -96,10 +96,9 @@ public class AmbientEnvironmentCommon {
     
     
     public static double curve(final double start, final double end, double amount) {
-        
-        amount = Mth.clamp(amount, 0, 1);
-        amount = Mth.clamp((amount - start) / (end - start), 0, 1);
-        return Mth.clamp(0.5 + 0.5 * Math.sin(Math.cos(Math.PI * Math.tan(90 * amount))) * Math.cos(Math.sin(Math.tan(amount))), 0, 1);
+        amount = Math.clamp(amount, 0, 1);
+        amount = Math.clamp((amount - start) / (end - start), 0, 1);
+        return Math.clamp(0.5 + 0.5 * Mth.sin(Mth.cos(Math.PI * Math.tan(90 * amount))) * Mth.cos(Mth.sin(Math.tan(amount))), 0, 1);
     }
     
     public static int blend(final int color1, final int color2, final float ratio) {
